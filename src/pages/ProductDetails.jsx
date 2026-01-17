@@ -44,13 +44,18 @@ const ProductDetails = () => {
                         </span>
                     </div>
 
+                    {/* ✅ PRICE SECTION (REPLACED AS REQUESTED) */}
                     <div className="mt-4">
+                        {/* Original price → main */}
                         <span className="text-3xl font-bold">
-                            ₹{product.price}
-                        </span>
-                        <span className="line-through text-gray-400 ml-3">
                             ₹{product.originalPrice}
                         </span>
+
+                        {/* Discounted price → crossed */}
+                        <span className="line-through text-gray-400 ml-3">
+                            ₹{product.price}
+                        </span>
+
                         <span className="text-green-600 ml-3">
                             {discount}% off
                         </span>
@@ -62,7 +67,6 @@ const ProductDetails = () => {
                     >
                         Add to Cart
                     </button>
-
                 </div>
             </div>
         </div>

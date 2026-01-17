@@ -1,4 +1,5 @@
 import Banner from "../components/home/Banner";
+import OfferBanner from "../components/home/OfferBanner";
 import ProductGrid from "../components/product/ProductGrid";
 
 const Home = () => {
@@ -6,6 +7,7 @@ const Home = () => {
     <>
       <Banner />
       <ProductGrid />
+      <OfferBanner />
     </>
   );
 };

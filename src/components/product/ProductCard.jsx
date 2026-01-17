@@ -31,13 +31,18 @@ const ProductCard = ({ product }) => {
           </span>
         </div>
 
+        {/* ✅ PRICE SECTION (UPDATED AS REQUESTED) */}
         <div className="mt-2">
-          <span className="product-price">
-            ₹{product.price}
-          </span>
-          <span className="product-original ml-2">
+          {/* Original price → main */}
+          <span className="product-price font-bold">
             ₹{product.originalPrice}
           </span>
+
+          {/* Discounted price → crossed */}
+          <span className="product-original line-through text-gray-400 ml-2">
+            ₹{product.price}
+          </span>
+
           <span className="text-green-600 text-sm ml-2">
             {discount}% off
           </span>

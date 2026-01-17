@@ -65,7 +65,7 @@ const Footer = () => {
         </span>
 
         <span className="mt-2 md:mt-0">
-          Built with ❤️ using React & Tailwind CSS
+          Built with ❤️ by Ranjan Mahato
         </span>
       </div>
     </footer>
