@@ -5,10 +5,11 @@ import { useCart } from "../../context/CartContext";
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
 
+  // FIXED LOGIC:
+  // price = MRP
+  // originalPrice = discounted price
   const discount = Math.round(
-    ((product.originalPrice - product.price) /
-      product.originalPrice) *
-      100
+    ((product.price - product.originalPrice) / product.price) * 100
   );
 
   return (
@@ -55,19 +56,24 @@ const ProductCard = ({ product }) => {
           </span>
         </div>
 
-        {/* PRICE */}
+        {/* PRICE (LOGIC FIXED, DATA SAME) */}
         <div className="mt-2">
-          <span className="text-base font-semibold">
+          {/* Selling Price */}
+          <span className="text-base font-semibold text-gray-900">
             ₹{product.originalPrice}
           </span>
 
+          {/* Original Price */}
           <span className="line-through text-gray-400 ml-2 text-sm">
             ₹{product.price}
           </span>
 
-          <span className="text-green-600 text-sm ml-2">
-            {discount}% off
-          </span>
+          {/* Discount */}
+          {discount > 0 && (
+            <span className="text-green-600 text-sm ml-2 font-medium">
+              {discount}% off
+            </span>
+          )}
         </div>
       </Link>
 
