@@ -3,53 +3,72 @@ import { categories } from "../../data/categories";
 
 const Categories = () => {
   return (
-    <div className="bg-white shadow-sm border-b">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between">
-        {categories.map((cat) => (
-          <Link
-            key={cat.id}
-            to={`/products/${cat.slug}`}
-            className="
-              group
-              flex flex-col items-center
-              text-sm font-medium
-              text-gray-800
-              cursor-pointer
-              transition-colors duration-200
-              hover:text-blue-600
-            "
-          >
-            <div
+    <div className="bg-white border-b shadow-sm">
+      <div className="max-w-7xl mx-auto px-6 py-5">
+        <div className="flex justify-between gap-6">
+          {categories.map((cat) => (
+            <Link
+              key={cat.id}
+              to={`/products/${cat.slug}`}
               className="
-                w-16 h-16
-                flex items-center justify-center
-                rounded-full
-                transition-transform duration-300
-                group-hover:scale-110
+                group
+                flex flex-col items-center
+                min-w-[90px]
+                text-sm
+                font-medium
+                text-gray-800
+                transition
+                hover:text-blue-600
               "
             >
-              <img
-                src={cat.image}
-                alt={cat.name}
-                className="w-14 h-14 object-contain"
-              />
-            </div>
+              {/* 🟦 Soft background circle + lift */}
+              <div
+                className="
+                  w-16 h-16
+                  flex items-center justify-center
+                  rounded-full
+                  bg-gray-50
+                  shadow-sm
+                  transition-all
+                  duration-300
+                  group-hover:shadow-md
+                  group-hover:-translate-y-1
+                "
+              >
+                {/* 🔍 Smooth image zoom */}
+                <img
+                  src={cat.image}
+                  alt={cat.name}
+                  className="
+                    w-12 h-12
+                    object-contain
+                    transition-transform
+                    duration-300
+                    group-hover:scale-110
+                  "
+                />
+              </div>
 
-            <span
-              className="
-                mt-2
-                relative
-                after:absolute after:left-0 after:-bottom-1
-                after:h-[2px] after:w-0
-                after:bg-blue-600
-                after:transition-all after:duration-300
-                group-hover:after:w-full
-              "
-            >
-              {cat.name}
-            </span>
-          </Link>
-        ))}
+              {/* ➖ Animated underline */}
+              <span className="mt-3 relative whitespace-nowrap">
+                {cat.name}
+                <span
+                  className="
+                    absolute
+                    left-1/2 -bottom-1
+                    h-[2px]
+                    w-0
+                    bg-blue-600
+                    transition-all
+                    duration-300
+                    group-hover:w-full
+                    group-hover:left-0
+                  "
+                />
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );
